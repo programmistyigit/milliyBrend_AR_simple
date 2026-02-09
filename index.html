@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WebAR - Spatial Business Card</title>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+
+<body>
+  <a-scene mindar-image="imageTargetSrc: ./targets.mind; autoStart: true; uiLoading: no; uiError: no; uiScanning: no;"
+    color-space="sRGB" renderer="colorManagement: true, physicallyCorrectLights" vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false">
+
+    <a-assets>
+      <!-- Premium Glass Textures (SVG Data URIs) -->
+      <img id="glassRect"
+        src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTEyIiBoZWlnaHQ9IjEyOCIgdmlld0JveD0iMCAwIDUxMiAxMjgiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PHJlY3QgeD0iOCIgeT0iOCIgd2lkdGg9IjQ5NiIgaGVpZ2h0PSIxMTIiIHJ4PSIyNCIgZmlsbD0id2hpdGUiIGZpbGwtb3BhY2l0eT0iMC4xNSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIi8+PC9zdmc+"
+        title="Glass Rect">
+      <img id="glassCircle"
+        src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI4IiBoZWlnaHQ9IjEyOCIgdmlld0JveD0iMCAwIDEyOCAxMjgiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iNjQiIGN5PSI2NCIgcj0iNTYiIGZpbGw9IndoaXRlIiBmaWxsLW9wYWNpdHk9IjAuMTUiIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iMiIvPjwvc3ZnPg=="
+        title="Glass Circle">
+
+      <!-- Monochrome Icons -->
+      <img id="webIcon" src="https://cdn-icons-png.flaticon.com/512/1006/1006771.png" crossorigin="anonymous"
+        title="Web Icon">
+      <img id="instaIcon" src="https://cdn-icons-png.flaticon.com/512/1384/1384063.png" crossorigin="anonymous"
+        title="Instagram Icon">
+      <img id="teleIcon" src="https://cdn-icons-png.flaticon.com/512/2111/2111646.png" crossorigin="anonymous"
+        title="Telegram Icon">
+    </a-assets>
+
+    <a-camera position="0 0 0" look-controls="enabled: false" cursor="fuse: false; rayOrigin: mouse; emitevents: true"
+      raycaster="objects: .clickable; far: 10000; interval: 100"></a-camera>
+
+    <a-entity mindar-image-target="targetIndex: 0" id="target-anchor">
+      <a-plane id="website-btn" class="clickable" width="0.9" height="0.22" position="0 0.35 0.01"
+        scale="0.0001 0.0001 0.0001"
+        material="src: #glassRect; transparent: true; opacity: 0; roughness: 0.1; metalness: 0.5">
+        <a-image src="#webIcon" width="0.12" height="0.12" position="-0.32 0 0.01" title="Website"></a-image>
+        <a-text value="saytga o'tish" align="center" color="#fff" width="1.6" position="0.08 0 0.01"
+          font="kelsonsans"></a-text>
+
+        <!-- Subtle Ripple Pulse (Always running while visible) -->
+        <a-plane id="website-ripple" width="0.9" height="0.22" position="0 0 -0.01"
+          material="src: #glassRect; transparent: true; opacity: 0"
+          animation="property: scale; from: 1 1 1; to: 1.15 1.4 1; dur: 2000; loop: true; easing: easeOutQuad"
+          animation__fade="property: material.opacity; from: 0.3; to: 0; dur: 2000; loop: true; easing: easeOutQuad">
+        </a-plane>
+      </a-plane>
+
+      <a-circle id="instagram-btn" class="clickable" radius="0.1" position="0.38 0.1 0.01" scale="0.0001 0.0001 0.0001"
+        material="src: #glassCircle; transparent: true; opacity: 0">
+        <a-image src="#instaIcon" width="0.11" height="0.11" position="0 0 0.01" title="Instagram"></a-image>
+      </a-circle>
+
+      <a-circle id="telegram-btn" class="clickable" radius="0.1" position="0.38 -0.15 0.01" scale="0.0001 0.0001 0.0001"
+        material="src: #glassCircle; transparent: true; opacity: 0">
+        <a-image src="#teleIcon" width="0.11" height="0.11" position="0 0 0.01" title="Telegram"></a-image>
+      </a-circle>
+    </a-entity>
+  </a-scene>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
