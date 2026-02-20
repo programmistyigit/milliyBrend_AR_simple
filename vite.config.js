@@ -5,7 +5,7 @@ export default defineConfig({
         allowedHosts: [
             'localhost',
             '5173',
-            'a1f6-213-230-93-42.ngrok-free.app'
+            'tobie-forgettable-daryl.ngrok-free.dev'
         ],
     }
 })

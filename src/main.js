@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const targetAnchor = document.querySelector('#target-anchor');
 
   const buttons = [
-    { el: websiteBtn, delay: 0, targetPos: '0 0.35 0.01', url: 'https://example.com' },
+    { el: websiteBtn, delay: 0, targetPos: '0 0.35 0.01', url: 'https://milliybrendagency.uz' },
     { el: instagramBtn, delay: 100, targetPos: '0.38 0.1 0.01', url: 'https://instagram.com/milliybrend_sam' },
     { el: telegramBtn, delay: 200, targetPos: '0.38 -0.15 0.01', url: 'https://t.me/MBreklam' }
   ];
